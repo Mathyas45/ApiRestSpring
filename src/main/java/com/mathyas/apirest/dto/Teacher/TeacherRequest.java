@@ -38,5 +38,4 @@ public class TeacherRequest
     @DecimalMin(value = "0.0", inclusive = true, message = "El salario no puede ser negativo")
     public BigDecimal salary;
 
-    public Boolean status;
 }

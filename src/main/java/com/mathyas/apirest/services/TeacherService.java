@@ -53,10 +53,19 @@ public class TeacherService {
     }
 
     @Transactional(readOnly = true)
-    public List<TeacherResponse> findAll() {
-        List<Teacher> teachers = teacherRepository.findAll();
+    public List<TeacherResponse> findAll(String query) {
+        List<Teacher> teachers;
+
+        if (query != null && !query.isBlank()) {
+            // Buscar en ambos campos (nombre y apellido)
+            teachers = teacherRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(query, query);
+        } else {
+            // Si no hay query, devolver todos los registros
+            teachers = teacherRepository.findAll();
+        }
+
         return teachers.stream()
-                .map(teacherMapper::toResponse) // Usa el mapper en lugar de mapeo manual
+                .map(teacherMapper::toResponse)
                 .collect(Collectors.toList());
     }
 

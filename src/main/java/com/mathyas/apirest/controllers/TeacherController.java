@@ -36,9 +36,9 @@ public class TeacherController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping()
-    public ResponseEntity<List<TeacherResponse>> findAll(){
-        List<TeacherResponse> response = teacherService.findAll();
+    @GetMapping
+    public ResponseEntity<List<TeacherResponse>> findAll(@RequestParam(required = false) String query) {
+        List<TeacherResponse> response = teacherService.findAll(query);
         return ResponseEntity.ok(response);
     }
 

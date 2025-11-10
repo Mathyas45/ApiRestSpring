@@ -5,6 +5,7 @@ import com.mathyas.apirest.dto.Subject.SubjectResponse;
 import com.mathyas.apirest.dto.Subject.mapper.SubjectMapper;
 import com.mathyas.apirest.exceptions.ConflictException;
 import com.mathyas.apirest.models.Subject;
+import com.mathyas.apirest.models.Teacher;
 import com.mathyas.apirest.repositories.SubjectRepository;
 import com.mathyas.apirest.repositories.TeacherRepository;
 import org.springframework.stereotype.Service;
@@ -30,7 +31,7 @@ public class SubjectService {
         Subject subject = subjectMapper.toEntity(request);//aca lo que se hace es convertir el request en una entidad Subject usando el mapper
 
         // 👉 Buscar el profesor con el idddd recibido
-        var teacher = teacherRepository.findById(request.getTeacher_Id())
+        var teacher = teacherRepository.findById(request.getTeacher_id())
                 .orElseThrow(() -> new RuntimeException("Profesor no encontrado"));
 
         subject.setTeacher(teacher); // 👈 Asignamos el profesor real
@@ -55,13 +56,22 @@ public class SubjectService {
     }
     @Transactional
     public SubjectResponse update(Long id, SubjectRequest request) {
+        System.out.println("ID recibido para actualizar: " + id);
+        System.out.println("datos recibidos para actualizar: " + request);
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Asignatura no encontrada con ID: " + id));
 
          subjectMapper.updateEntity(subject,request);//aca lo que se hace es convertir el request en una entidad Subject usando el mapper
 
+        if (request.getTeacher_id() != null) {
+            Teacher teacher = teacherRepository.findById(request.getTeacher_id())
+                    .orElseThrow(() -> new RuntimeException("Profesor no encontrado con ID: " + request.getTeacher_id()));
+            subject.setTeacher(teacher);
+        }
+
         // Guardar los cambios
         Subject updatedSubject = subjectRepository.save(subject);
+
         return subjectMapper.toResponse(updatedSubject);
     }
     @Transactional

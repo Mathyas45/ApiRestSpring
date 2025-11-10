@@ -43,9 +43,8 @@ public class JwtAutenticationFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
             }
-            filterChain.doFilter(request, response);
         }
+        // Solo se llama UNA vez al final, independientemente de si hay token o no
         filterChain.doFilter(request, response);
-
     }
 }

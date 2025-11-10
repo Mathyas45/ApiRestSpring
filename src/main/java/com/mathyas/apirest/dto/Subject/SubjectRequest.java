@@ -28,7 +28,7 @@ public class SubjectRequest {
 
     public Boolean status;
 
-    public Long  teacher_Id;
+    public Long  teacher_id;
 
 
 
